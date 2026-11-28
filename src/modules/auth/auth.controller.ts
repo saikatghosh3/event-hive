@@ -7,7 +7,6 @@ const { signupSchema, loginSchema, fieldErrors } = authValidation;
 
 const signupUser = async (req: Request, res: Response, next: NextFunction) => {
   try {
-    // validation first
     const parsed = signupSchema.safeParse(req.body);
     if (!parsed.success) {
       next(new AppError(400, "Validation Error", fieldErrors(parsed.error)));

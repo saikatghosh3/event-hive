@@ -48,7 +48,6 @@ const updateEvent = async (
   payload: EventUpdates,
   userId: number,
 ): Promise<EventRow> => {
-  // resource check first, then ownership
   const event = await eventRepository.findEventById(id);
   if (!event) {
     throw new AppError(404, "Event not found");

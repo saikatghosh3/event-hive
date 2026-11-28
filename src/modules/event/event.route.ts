@@ -4,7 +4,6 @@ import { eventController } from "./event.controller.js";
 
 const router = Router();
 
-// /api/v1/events
 router.post(
   "/",
   authMiddleware.authenticate,

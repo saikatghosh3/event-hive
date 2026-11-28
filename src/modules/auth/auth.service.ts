@@ -10,7 +10,6 @@ type SignupPayload = { name: string; email: string; password: string; role: Role
 type LoginPayload = { email: string; password: string };
 
 const signupUser = async (payload: SignupPayload): Promise<PublicUser> => {
-  // email already registered check
   const existedUser = await authRepository.findUserByEmail(payload.email);
   if (existedUser) {
     throw new AppError(409, "Email already registered");
@@ -29,7 +28,6 @@ const signupUser = async (payload: SignupPayload): Promise<PublicUser> => {
 const loginUser = async (payload: LoginPayload) => {
   const user = await authRepository.findUserByEmail(payload.email);
 
-  // wrong email and wrong password -> same message
   if (!user || !(await bcrypt.compare(payload.password, user.password))) {
     throw new AppError(401, "Invalid email or password");
   }

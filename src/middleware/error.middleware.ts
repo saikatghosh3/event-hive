@@ -20,7 +20,6 @@ const globalErrorHandler = (
   res: Response,
   _next: NextFunction,
 ) => {
-  // known error
   if (error instanceof AppError) {
     const body: { success: false; message: string; errors?: FieldError[] } = {
       success: false,

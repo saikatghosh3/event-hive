@@ -10,7 +10,6 @@ const extractToken = (header: string | undefined) => {
     return undefined;
   }
 
-  // bearer token support
   if (header.startsWith("Bearer ")) {
     return header.slice(7).trim() || undefined;
   }
