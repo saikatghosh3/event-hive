@@ -2,6 +2,7 @@ import type { NextFunction, Request, Response } from "express";
 import { AppError } from "../../middleware/error.middleware.js";
 import { authService } from "./auth.service.js";
 import { authValidation } from "./auth.validation.js";
+import sendResponse from "../../utils/sendResponse.js";
 
 const { signupSchema, loginSchema, fieldErrors } = authValidation;
 
@@ -15,7 +16,8 @@ const signupUser = async (req: Request, res: Response, next: NextFunction) => {
 
     const data = await authService.signupUser(parsed.data);
 
-    res.status(201).json({
+    sendResponse(res, {
+      statusCode: 201,
       success: true,
       message: "User registered successfully",
       data,
@@ -35,7 +37,8 @@ const loginUser = async (req: Request, res: Response, next: NextFunction) => {
 
     const data = await authService.loginUser(parsed.data);
 
-    res.status(200).json({
+    sendResponse(res, {
+      statusCode: 200,
       success: true,
       message: "Login successful",
       data,

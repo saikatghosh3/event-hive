@@ -7,6 +7,8 @@ import {
   type EventWithOrganizer,
 } from "./event.repository.js";
 
+type Role = "attendee" | "organizer";
+
 const createEvent = async (payload: CreateEventData, organizerId: number) => {
   return eventRepository.createEvent(payload, organizerId);
 };
@@ -47,13 +49,14 @@ const updateEvent = async (
   id: number,
   payload: EventUpdates,
   userId: number,
+  role: Role,
 ): Promise<EventRow> => {
   const event = await eventRepository.findEventById(id);
   if (!event) {
     throw new AppError(404, "Event not found");
   }
 
-  if (event.organizer_id !== userId) {
+  if (role !== "organizer" || event.organizer_id !== userId) {
     throw new AppError(403, "Forbidden");
   }
 
@@ -75,13 +78,13 @@ const updateEvent = async (
   return updated;
 };
 
-const deleteEvent = async (id: number, userId: number) => {
+const deleteEvent = async (id: number, userId: number, role: Role) => {
   const event = await eventRepository.findEventById(id);
   if (!event) {
     throw new AppError(404, "Event not found");
   }
 
-  if (event.organizer_id !== userId) {
+  if (role !== "organizer" || event.organizer_id !== userId) {
     throw new AppError(403, "Forbidden");
   }
 

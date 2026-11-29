@@ -1,4 +1,5 @@
 import type { NextFunction, Request, Response } from "express";
+import sendResponse from "../utils/sendResponse.js";
 
 type FieldError = { field: string; message: string };
 
@@ -21,21 +22,30 @@ const globalErrorHandler = (
   _next: NextFunction,
 ) => {
   if (error instanceof AppError) {
-    const body: { success: false; message: string; errors?: FieldError[] } = {
-      success: false,
-      message: error.message,
-    };
-
     if (error.errors) {
-      body.errors = error.errors;
+      sendResponse(res, {
+        statusCode: error.statusCode,
+        success: false,
+        message: error.message,
+        errors: error.errors,
+      });
+      return;
     }
 
-    res.status(error.statusCode).json(body);
+    sendResponse(res, {
+      statusCode: error.statusCode,
+      success: false,
+      message: error.message,
+    });
     return;
   }
 
   console.error(error);
-  res.status(500).json({ success: false, message: "Internal Server Error" });
+  sendResponse(res, {
+    statusCode: 500,
+    success: false,
+    message: "Internal Server Error",
+  });
 };
 
 export { AppError };

@@ -2,6 +2,7 @@ import type { NextFunction, Request, Response } from "express";
 import { AppError } from "../../middleware/error.middleware.js";
 import { eventService } from "./event.service.js";
 import { eventValidation } from "./event.validation.js";
+import sendResponse from "../../utils/sendResponse.js";
 
 const { createEventSchema, updateEventSchema, idParamSchema, listQuerySchema, fieldErrors } =
   eventValidation;
@@ -16,7 +17,8 @@ const createEvent = async (req: Request, res: Response, next: NextFunction) => {
 
     const data = await eventService.createEvent(parsed.data, req.user!.id);
 
-    res.status(201).json({
+    sendResponse(res, {
+      statusCode: 201,
       success: true,
       message: "Event created successfully",
       data,
@@ -36,7 +38,8 @@ const getAllEvents = async (req: Request, res: Response, next: NextFunction) => 
 
     const data = await eventService.getEvents(parsed.data.search);
 
-    res.status(200).json({
+    sendResponse(res, {
+      statusCode: 200,
       success: true,
       message: "Events retrieved successfully",
       data,
@@ -56,7 +59,8 @@ const getEventById = async (req: Request, res: Response, next: NextFunction) => 
 
     const data = await eventService.getEventById(parsed.data.id);
 
-    res.status(200).json({
+    sendResponse(res, {
+      statusCode: 200,
       success: true,
       message: "Event retrieved successfully",
       data,
@@ -84,9 +88,11 @@ const updateEvent = async (req: Request, res: Response, next: NextFunction) => {
       idParsed.data.id,
       bodyParsed.data,
       req.user!.id,
+      req.user!.role,
     );
 
-    res.status(200).json({
+    sendResponse(res, {
+      statusCode: 200,
       success: true,
       message: "Event updated successfully",
       data,
@@ -104,9 +110,10 @@ const deleteEvent = async (req: Request, res: Response, next: NextFunction) => {
       return;
     }
 
-    await eventService.deleteEvent(parsed.data.id, req.user!.id);
+    await eventService.deleteEvent(parsed.data.id, req.user!.id, req.user!.role);
 
-    res.status(200).json({
+    sendResponse(res, {
+      statusCode: 200,
       success: true,
       message: "Event deleted successfully",
       data: null,
