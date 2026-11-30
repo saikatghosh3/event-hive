@@ -6,9 +6,11 @@ A scalable, modular backend platform for managing community events, ticket reser
 
 ## Live Deployment URL
 
+https://event-hive-zeta-seven.vercel.app/
+
 ## Setup Instructions
 
-1. Use Node.js `22.x` or `24.x`.
+1. Use Node.js `24.x`.
 2. Install dependencies:
 
 ```bash

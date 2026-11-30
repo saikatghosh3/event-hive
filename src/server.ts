@@ -10,16 +10,20 @@ const checkDatabase = async () => {
   client.release();
 };
 
-const startServer = async () => {
+const initialize = async () => {
   await checkDatabase();
   await authRepository.ensureUsersTable();
   await eventRepository.ensureEventTables();
   await bookingRepository.ensureBookingsTable();
+};
 
+await initialize();
+
+if (!process.env.VERCEL) {
   app.listen(env.port, () => {
     console.log("Database connected successfully");
     console.log(`Server is running on port ${env.port}`);
   });
-};
+}
 
-await startServer();
+export default app;
