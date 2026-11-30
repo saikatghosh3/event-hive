@@ -476,4 +476,4 @@ Success response `200 OK`:
 }
 ```
 
-Error cases: `400` invalid id or event already passed; `401` missing/invalid token; `403` booking belongs to another user; `404` booking not found; `409` already cancelled.
+Error cases: `400` invalid id or event already passed; `401` missing/invalid token; `403` booking belongs to another user; `404` booking not found; `409` already cancelled. 
