@@ -1,8 +1,14 @@
 node_modules/
 dist/
-.env
-.env.*
 !.env.example
 *.log
 
 .vercel
+
+# Environment variables & secrets (added by GitHub Guardian)
+*.env
+!.env.sample
+.envrc
+.venv/
+venv/
+config.bat
